@@ -1,41 +1,44 @@
 ﻿using System;
+
 class Program
 {
     static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        AccountFactory factory = new AccountFactory();
+        Rational a = new Rational(1, 2);
+        Rational b = new Rational(3, 4);
+        Rational c = new Rational(2, 4);
+        Console.WriteLine("a = " + a + ", b = " + b + ", c = " + c);
+        Console.WriteLine();
+        Console.WriteLine("a == c: " + (a == c));
+        Console.WriteLine("a != b: " + (a != b));
+        Console.WriteLine("a.Equals(c): " + a.Equals(c));
+        Console.WriteLine("a < b: " + (a < b));
+        Console.WriteLine("a > b: " + (a > b));
+        Console.WriteLine("a <= c: " + (a <= c));
+        Console.WriteLine("a >= b: " + (a >= b));
+        Console.WriteLine();
 
-        int n1 = factory.CreateAccount(1500m);
-        int n2 = factory.CreateAccount(2345m, AccountType.Current);
-        int n3 = factory.CreateAccount(42132m, AccountType.Savings);
-        int n4 = factory.CreateAccount();
-        int n5 = factory.CreateAccount(AccountType.Savings);
-
-        BankAccount first = factory.GetAccount(n1);
-        BankAccount second = factory.GetAccount(n2);
-        BankAccount third = factory.GetAccount(n3);
-        BankAccount fourth = factory.GetAccount(n4);
-        BankAccount fifth = factory.GetAccount(n5);
-        first.Deposit(1000m);
-        second.Withdraw(324m);
-        third.Deposit(4325m);
-        second.Transfer(first, 324m);
-        first.Transfer(third, 4135m);
-        third.Transfer(second, 1m);
-        first.Print();
-        second.Print();
-        third.Print();
-        fourth.Print();
-        fifth.Print();
-        first.PrintTransactions();
-        second.PrintTransactions();
-        third.PrintTransactions();
-        first.Dispose();
-        second.Dispose();
-        third.Dispose();
-        factory.CloseAccount(n4);
-        factory.CloseAccount(n5);
+        Console.WriteLine("a + b = " + (a + b));
+        Console.WriteLine("a - b = " + (a - b));
+        Console.WriteLine("a * b = " + (a * b));
+        Console.WriteLine("a / b = " + (a / b));
+        Console.WriteLine("b % a = " + (b % a));
+        Console.WriteLine();
+        Rational d = new Rational(5, 3);
+        d++;
+        Console.WriteLine("d++ : " + d);
+        d--;
+        Console.WriteLine("d-- : " + d);
+        Console.WriteLine();
+        Rational e = 3;
+        float f = (float)b;
+        int i = (int)new Rational(7, 2);
+        Rational g = (Rational)0.25f;
+        Console.WriteLine("int -> Rational: " + e);
+        Console.WriteLine("Rational -> float: " + f);
+        Console.WriteLine("Rational -> int: " + i);
+        Console.WriteLine("float -> Rational: " + g);
     }
 }
