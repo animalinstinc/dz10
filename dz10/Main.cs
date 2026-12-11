@@ -37,5 +37,23 @@ class Program
         third.Dispose();
         factory.CloseAccount(n4);
         factory.CloseAccount(n5);
+        BankAccount a = factory.GetAccount(factory.CreateAccount(1000m, AccountType.Savings));
+        BankAccount b = factory.GetAccount(factory.CreateAccount(1000m, AccountType.Savings));
+        BankAccount c = factory.GetAccount(factory.CreateAccount(500m, AccountType.Current));
+
+        Console.WriteLine(a);
+        Console.WriteLine(b);
+        Console.WriteLine(c);
+        Console.WriteLine();
+
+        Console.WriteLine("a == b: " + (a == b));
+        Console.WriteLine("a != b: " + (a != b));
+        Console.WriteLine("a == c: " + (a == c));
+        Console.WriteLine("a != c: " + (a != c));
+        Console.WriteLine("a.Equals(b): " + a.Equals(b));
+        Console.WriteLine("a.Equals(c): " + a.Equals(c));
+        Console.WriteLine("a.Equals(null): " + a.Equals(null));
+        Console.WriteLine("Хеш a: " + a.GetHashCode());
+        Console.WriteLine("Хеш b: " + b.GetHashCode());
     }
 }

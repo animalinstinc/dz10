@@ -79,14 +79,45 @@ class BankAccount : IDisposable
         Console.WriteLine($"Тип счёта: {accountType}");
         Console.WriteLine();
     }
-
+    public static bool operator ==(BankAccount a, BankAccount b)
+    {
+        if (ReferenceEquals(a, b))
+        {
+            return true;
+        }
+        if (ReferenceEquals(a, null) || ReferenceEquals(b, null))
+        {
+            return false;
+        }
+        return a.balance == b.balance && a.accountType == b.accountType;
+    }
+    public static bool operator !=(BankAccount a, BankAccount b)
+    {
+        return !(a == b);
+    }
+    public override bool Equals(object obj)
+    {
+        BankAccount other = obj as BankAccount;
+        if (ReferenceEquals(other, null))
+        {
+            return false;
+        }
+        return this == other;
+    }
+    public override int GetHashCode()
+    {
+        return balance.GetHashCode() ^ accountType.GetHashCode();
+    }
+    public override string ToString()
+    {
+        return "Номер счёта: " + accountNumber + ", баланс: " + balance + ", тип: " + accountType;
+    }
     public void PrintTransactions()
     {
         foreach (BankTransaction t in transactions)
             Console.WriteLine($"{t.Date}: {t.Amount}");
         Console.WriteLine();
     }
-
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
