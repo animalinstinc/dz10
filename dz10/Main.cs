@@ -3,8 +3,6 @@ class Program
 {
     static void Main()
     {
-        Console.OutputEncoding = System.Text.Encoding.UTF8;
-
         AccountFactory factory = new AccountFactory();
 
         int n1 = factory.CreateAccount(1500m);
